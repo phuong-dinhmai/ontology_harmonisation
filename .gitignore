@@ -16,3 +16,5 @@ results/*
 data_analysis.ipynb
 check.py 
 chunking_mapping.py
+filter_axiom_cover_def.py
+filter_def_cover_axiom.py
