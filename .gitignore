@@ -15,4 +15,4 @@ results/*
 *.sh
 data_analysis.ipynb
 check.py 
-chunk_mapping.py
+chunking_mapping.py
