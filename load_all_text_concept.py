@@ -240,6 +240,46 @@ def load_ontology(owl_path: str, max_concepts: int = None) -> dict[str, ConceptI
     return concepts
 
 
+def load_properties(owl_path: str) -> dict[str, "PropertyInfo"]:
+    """
+    Load an OWL file and extract all object property metadata.
+    Returns a dict of {uri: PropertyInfo}.
+    """
+    from dataclasses import dataclass, field
+
+    @dataclass
+    class PropertyInfo:
+        uri:    str
+        name:   str
+        labels: list[str] = field(default_factory=list)
+
+    print(f"Loading object properties from: {owl_path}")
+    onto  = get_ontology(owl_path).load()
+    graph = default_world.as_rdflib_graph()
+
+    all_props  = list(onto.object_properties())
+    properties = {}
+
+    for prop in all_props:
+        uri = prop.iri
+        if not uri:
+            continue
+
+        info       = PropertyInfo(uri=uri, name=extract_local_name(uri))
+        info.labels = (
+            get_annotation_values(onto, prop, PROP_ATTR_NAMES["label"]) or
+            get_rdflib_values(graph, uri, PROP_URIS["label"])
+        )
+
+        # fallback to local name
+        if not info.labels:
+            info.labels = [info.name]
+
+        properties[uri] = info
+
+    print(f"Loaded {len(properties)} object properties.")
+    return properties
+
 # ─────────────────────────────────────────────
 # 4. Run & Inspect
 # ─────────────────────────────────────────────

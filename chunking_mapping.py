@@ -170,7 +170,6 @@ class InformationUnitEvaluator:
                 scoring = res["scoring"]
                 decision = res["decision"]
 
-
                 if scoring >= self.threshold:
                     if scoring > selected_score:
                         selected_index = index
@@ -224,13 +223,16 @@ if __name__ == "__main__":
     #     ("purpose",	"to prevent or retard microbial or enzymatic spoilage")
     # ]
 
-    A = [("main_topic",	"seed"),
-        ("plant", "water chestnut plant"),
-        ("scientific_name", "Eleocharis dulcis")]
+    # A = [("main_topic",	"seed"),
+    #     ("plant", "water chestnut plant"),
+    #     ("scientific_name", "Eleocharis dulcis")]
     
-    B = [("is", "seed"),
-            ("derive from", "water chestnut (eleocharis dulcis)")
-    ]
+    # B = [("is", "seed"),
+    #         ("derive from", "water chestnut (eleocharis dulcis)")
+    # ]
+
+    A = [("has characteristic", "cooked")]
+    B = [("output of", "cooking process"), ("is", "food (cooked)")]
 
     result = evaluator.existence_set_compare(A, B)
 

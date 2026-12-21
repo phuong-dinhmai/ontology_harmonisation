@@ -5,6 +5,7 @@ import re
 import json
 import ast
 from datetime import datetime
+from pathlib import Path
 
 import pandas as pd
 import torch
@@ -265,9 +266,12 @@ if output_dir:
     os.makedirs(output_dir, exist_ok=True)
 
 date = datetime.now().strftime("%Y%m%d")
-prompt_file = output_dir / f"{args.model}_{date}_prompt.txt"
+prompt_file = Path(output_dir) / f"{args.model}_{date}_prompt.txt"
 
-
+examples_str = "\n\n".join(
+    f"Example {i+1}:\n{example}" 
+    for i, example in enumerate(EXAMPLES)
+)
 prompt_content = f"""Model: {args.model}
 Date: {date}
 
@@ -278,7 +282,7 @@ Date: {date}
 {PROMPT_TEMPLATE.strip()}
 
 ========== EXAMPLES ==========
-{EXAMPLES.strip()}
+{examples_str}
 """
 
 prompt_file.write_text(prompt_content, encoding="utf-8")

@@ -9,3 +9,6 @@ evaluation/*
 results/*
 __pycache__/*
 *.pkl
+*.log
+data/*
+results/*
