@@ -12,3 +12,7 @@ __pycache__/*
 *.log
 data/*
 results/*
+*.sh
+data_analysis.ipynb
+check.py 
+chunk_mapping.py
